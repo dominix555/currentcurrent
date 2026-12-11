@@ -1,370 +1,343 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>真・洋流核心認證考：沈伯洋深度大考驗（地獄級）</title>
-  <!-- 載入 Tailwind CSS 與 Google Fonts (Noto Sans TC) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>真・洋流核心認證考：沈伯洋深度大考驗</title>
   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Noto Sans TC', sans-serif;
-      background: linear-gradient(135deg, #020617 0%, #042f2e 45%, #0f172a 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
       min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
     }
-
-    /* 深海洋流光暈背景 */
-    .wave-bg {
-      background-image:
-        radial-gradient(circle at 15% 15%, rgba(20, 184, 166, 0.16) 0%, transparent 42%),
-        radial-gradient(circle at 85% 85%, rgba(244, 63, 94, 0.12) 0%, transparent 42%),
-        radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.08) 0%, transparent 60%);
+    .container {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 540px;
+      padding: 28px 22px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.45);
     }
-
-    /* 卡片進場動畫 */
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    .badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.3);
     }
-
-    .animate-card {
-      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .badge.fire {
+      background: rgba(244, 63, 94, 0.15);
+      color: #fb7185;
+      border-color: rgba(251, 113, 133, 0.3);
     }
-
-    /* 選項按鈕互動效果 */
-    .option-btn {
-      transition: all 0.18s ease;
+    h1 { font-size: 24px; line-height: 1.35; margin-bottom: 8px; color: #ffffff; }
+    .subtitle { font-size: 14px; color: #94a3b8; line-height: 1.6; margin-bottom: 20px; }
+    .info-box {
+      background: #0f172a;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.7;
     }
-    .option-btn:active {
-      transform: scale(0.985);
+    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: #e2e8f0; }
+    input[type="text"] {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 16px;
+      margin-bottom: 18px;
+      outline: none;
     }
-
-    /* 自訂捲軸 */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+    input[type="text"]:focus { border-color: #10b981; }
+    .btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(90deg, #10b981, #06b6d4);
+      color: #06281e;
+      transition: opacity 0.2s, transform 0.1s;
     }
-    ::-webkit-scrollbar-track {
-      background: rgba(15, 23, 42, 0.4);
+    .btn:active { transform: scale(0.98); }
+    .btn-secondary {
+      background: #334155;
+      color: #f8fafc;
+      margin-top: 10px;
     }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(45, 212, 191, 0.4);
-      border-radius: 9999px;
+    .hidden { display: none !important; }
+    .progress-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: #94a3b8;
     }
+    .nav-dots {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+      margin-bottom: 20px;
+    }
+    .dot {
+      padding: 6px 0;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 6px;
+      background: #0f172a;
+      color: #64748b;
+      border: 1px solid #334155;
+      cursor: pointer;
+    }
+    .dot.active { border-color: #38bdf8; color: #38bdf8; }
+    .dot.answered { background: #065f46; color: #a7f3d0; border-color: #10b981; }
+    .q-title { font-size: 18px; font-weight: 700; line-height: 1.5; margin-bottom: 18px; color: #fff; }
+    .option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-size: 15px;
+      line-height: 1.45;
+      cursor: pointer;
+    }
+    .option.selected {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: #10b981;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .quiz-controls { display: flex; gap: 10px; margin-top: 18px; }
+    .quiz-controls .btn { flex: 1; }
+    .score-card {
+      text-align: center;
+      background: #0f172a;
+      border-radius: 16px;
+      padding: 24px 16px;
+      margin-bottom: 20px;
+      border: 1px solid #334155;
+    }
+    .score-num { font-size: 52px; font-weight: 900; color: #34d399; line-height: 1.1; }
+    .rank-title { font-size: 18px; font-weight: 700; color: #fbbf24; margin-top: 10px; }
+    .review-item {
+      background: #0f172a;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      border-left: 4px solid #64748b;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .review-item.correct { border-left-color: #10b981; }
+    .review-item.wrong { border-left-color: #f43f5e; }
+    .ans-tag { font-weight: 700; display: inline-block; margin-top: 4px; }
   </style>
 </head>
-<body class="wave-bg text-slate-100 flex flex-col items-center justify-center p-3.5 sm:p-6 selection:bg-teal-500 selection:text-white">
+<body>
 
-  <!-- 主容器 -->
-  <main class="w-full max-w-xl mx-auto">
-
-    <!-- ==================== 1. 開始畫面 (Start Screen) ==================== -->
-    <section id="start-screen" class="animate-card bg-slate-900/85 backdrop-blur-xl border border-teal-500/35 rounded-3xl p-6 sm:p-8 shadow-2xl shadow-teal-950/60 relative overflow-hidden">
-      <!-- 頂部洋流裝飾 SVG -->
-      <div class="w-full mb-4 opacity-80">
-        <svg viewBox="0 0 400 28" class="w-full h-6 text-teal-400" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M0 14 Q 50 2, 100 14 T 200 14 T 300 14 T 400 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
-          <path d="M0 20 Q 50 8, 100 20 T 200 20 T 300 20 T 400 20" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
-        </svg>
-      </div>
-
-      <!-- 頂部難度標籤 -->
-      <div class="flex flex-wrap items-center justify-center gap-2 mb-4">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black tracking-wider bg-rose-500/20 text-rose-300 border border-rose-500/40">
-          🔥 地獄級・深度題庫
-        </span>
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wider bg-teal-500/20 text-teal-300 border border-teal-400/30">
-          🌊 含洋量終極檢定
-        </span>
-      </div>
-
-      <!-- 主標題 -->
-      <div class="text-center mb-6">
-        <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white mb-2 leading-snug">
-          真・洋流核心認證考<br>
-          <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-cyan-300 to-rose-400">
-            沈伯洋深度大考驗（地獄級）
-          </span>
-        </h1>
-        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mt-3">
-          別以為喊幾句口號就是資深洋流！<br>
-          從美國博士論文、補教化名到 2026 時事細節，<br>
-          <strong class="text-teal-300">各位群組夥伴</strong>，敢不敢來測看看你們的真實含洋量？
-        </p>
-      </div>
-
-      <!-- 規則小卡 -->
-      <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 mb-6 space-y-2 text-xs sm:text-sm text-slate-300">
-        <div class="flex items-center gap-2.5">
-          <span class="text-rose-400 font-black">✦ 考題規格：</span>
-          <span>共 <strong class="text-white">10 題</strong>硬核單選題（每題 10 分，滿分 100 分）</span>
-        </div>
-        <div class="flex items-center gap-2.5">
-          <span class="text-teal-400 font-black">✦ 閱卷方式：</span>
-          <span>全部作答完畢交卷，系統自動對答案、算分並給稱號</span>
-        </div>
-        <div class="flex items-center gap-2.5">
-          <span class="text-amber-400 font-black">✦ 殘酷警告：</span>
-          <span>低於 60 分會被系統無情嘲諷，請謹慎作答！</span>
-        </div>
-      </div>
-
-      <!-- 暱稱輸入框 -->
-      <div class="mb-6">
-        <label for="nickname-input" class="block text-sm font-bold text-teal-200 mb-2">
-          輸入你的大名 / 群組暱稱：
-        </label>
-        <input
-          type="text"
-          id="nickname-input"
-          maxlength="16"
-          placeholder="請輸入你的大名或群組暱稱"
-          class="w-full px-4 py-3.5 rounded-2xl bg-slate-800/90 border border-slate-600 focus:border-teal-400 focus:ring-2 focus:ring-teal-400/30 text-white placeholder-slate-400 outline-none transition text-base"
-        />
-      </div>
-
-      <!-- 開始測驗按鈕 -->
-      <button
-        type="button"
-        onclick="startQuiz()"
-        class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-teal-500 via-cyan-500 to-blue-600 hover:from-teal-400 hover:to-blue-500 text-slate-950 font-black text-lg shadow-lg shadow-teal-500/30 transition transform active:scale-[0.98] flex items-center justify-center gap-2"
-      >
-        <span>接受地獄級考驗 (10 題)</span>
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-        </svg>
-      </button>
-    </section>
-
-    <!-- ==================== 2. 答題畫面 (Quiz Screen) ==================== -->
-    <section id="quiz-screen" class="hidden animate-card bg-slate-900/90 backdrop-blur-xl border border-teal-500/35 rounded-3xl p-5 sm:p-8 shadow-2xl">
-      <!-- 頂部考生資訊與進度列 -->
-      <div class="mb-5">
-        <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-2.5">
-          <span class="text-teal-300 flex items-center gap-1.5 truncate max-w-[55%]">
-            <span>🌊 考生：</span>
-            <span id="display-nickname" class="text-white truncate">資深洋流</span>
-          </span>
-          <div class="flex items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-black">
-              地獄級
-            </span>
-            <span class="px-3 py-0.5 rounded-full bg-slate-800 text-cyan-300 border border-slate-700">
-              <span id="current-q-num" class="text-white font-black">1</span> / 10
-            </span>
-          </div>
-        </div>
-
-        <!-- 進度條 -->
-        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden p-0.5 mb-3">
-          <div id="progress-bar" class="h-full bg-gradient-to-r from-teal-400 via-cyan-400 to-blue-500 rounded-full transition-all duration-300" style="width: 10%;"></div>
-        </div>
-
-        <!-- 題號快速跳轉列 (1~10) -->
-        <div id="question-nav-dots" class="grid grid-cols-10 gap-1.5">
-          <!-- 由 JS 動態產生 1~10 題號按鈕 -->
-        </div>
-      </div>
-
-      <!-- 題目區塊 -->
-      <div class="mb-5">
-        <div class="flex items-center gap-2 mb-2">
-          <span id="q-category-badge" class="inline-block px-2.5 py-0.5 rounded-md bg-teal-500/20 text-teal-300 border border-teal-500/30 text-xs font-bold">
-            學術背景
-          </span>
-          <span class="text-xs text-slate-400 font-medium">單選題・10 分</span>
-        </div>
-        <h2 id="question-text" class="text-base sm:text-xl font-bold text-white leading-relaxed">
-          題目載入中...
-        </h2>
-      </div>
-
-      <!-- 選項列表 -->
-      <div id="options-container" class="space-y-2.5 sm:space-y-3 mb-6">
-        <!-- 由 JS 動態產生 4 個選項按鈕 -->
-      </div>
-
-      <!-- 未作答提醒訊息（交卷檢查用） -->
-      <div id="unanswered-alert" class="hidden mb-4 p-3 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-200 text-xs sm:text-sm font-bold text-center">
-        ⚠️ 還有題目沒選答案喔！已自動為你跳轉到未作答的題目。
-      </div>
-
-      <!-- 底部導航按鈕 -->
-      <div class="flex items-center justify-between gap-3 pt-3 border-t border-slate-800">
-        <button
-          id="prev-btn"
-          type="button"
-          onclick="prevQuestion()"
-          class="px-4 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm transition disabled:opacity-30 disabled:pointer-events-none"
-        >
-          ← 上一題
-        </button>
-
-        <button
-          id="next-btn"
-          type="button"
-          onclick="nextQuestion()"
-          class="flex-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-slate-950 font-black text-base shadow-md transition"
-        >
-          下一題 →
-        </button>
-      </div>
-    </section>
-
-    <!-- ==================== 3. 成績與解析畫面 (Result Screen) ==================== -->
-    <section id="result-screen" class="hidden animate-card bg-slate-900/90 backdrop-blur-xl border border-teal-500/40 rounded-3xl p-5 sm:p-8 shadow-2xl">
-      <!-- 成績總結卡片 -->
-      <div class="text-center bg-gradient-to-b from-slate-800/95 to-slate-950/95 border border-teal-500/35 rounded-2xl p-6 mb-6 relative overflow-hidden">
-        <div class="text-xs font-black tracking-widest uppercase text-teal-400 mb-1">
-          HELL-TIER OCEAN CURRENT CERTIFICATE
-        </div>
-        <p class="text-sm text-slate-300 mb-2">
-          考生 <span id="result-nickname" class="font-black text-white underline decoration-teal-400 underline-offset-4">資深洋流</span> 的地獄級檢定成績
-        </p>
-
-        <!-- 分數大字 -->
-        <div class="my-2 flex items-baseline justify-center gap-1">
-          <span id="final-score" class="text-6xl sm:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-cyan-300 to-amber-300">
-            100
-          </span>
-          <span class="text-xl font-bold text-slate-400">分</span>
-        </div>
-
-        <!-- 洋流等級稱號 -->
-        <div id="rank-badge" class="inline-block px-4 py-1.5 rounded-full bg-teal-500/20 border border-teal-400/40 text-teal-200 font-black text-sm sm:text-lg mb-2.5">
-          🌊 太平洋黑潮本尊・真洋流大護法
-        </div>
-        <p id="rank-comment" class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md mx-auto">
-          認證通過！
-        </p>
-      </div>
-
-      <!-- 分享與重考按鈕組 -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-7">
-        <button
-          type="button"
-          onclick="copyResultToClipboard()"
-          class="py-3.5 px-5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-sm sm:text-base shadow-lg shadow-amber-500/25 transition transform active:scale-[0.98] flex items-center justify-center gap-2"
-        >
-          <span>📋 複製戰報丟回群組</span>
-        </button>
-
-        <button
-          type="button"
-          onclick="retakeQuiz()"
-          class="py-3.5 px-5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold text-sm sm:text-base transition transform active:scale-[0.98] flex items-center justify-center gap-2"
-        >
-          <span>🔄 不服氣，重新挑戰</span>
-        </button>
-      </div>
-
-      <!-- 逐題對答案與解析 -->
-      <div>
-        <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-800">
-          <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
-            <span>📝 系統自動閱卷與地獄題詳解</span>
-          </h3>
-          <span id="correct-count-text" class="text-xs font-black px-3 py-1 rounded-lg bg-slate-800 text-teal-300 border border-slate-700">
-            答對 10 / 10 題
-          </span>
-        </div>
-
-        <div id="review-list" class="space-y-4">
-          <!-- 由 JS 動態填入 10 題詳解 -->
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- 複製成功提示 Toast -->
-  <div
-    id="toast-msg"
-    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-teal-400 text-slate-950 font-black text-xs sm:text-sm shadow-xl shadow-teal-950/90 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2 whitespace-nowrap"
-  >
-    <span>✅ 戰報已複製！快丟進群組曬成績吧！</span>
+<div class="container">
+  <!-- 首頁 -->
+  <div id="screen-start">
+    <div class="badge-row">
+      <span class="badge fire">🔥 地獄級・深度題庫</span>
+      <span class="badge">🌊 含洋量終極檢定</span>
+    </div>
+    <h1>真・洋流核心認證考<br>沈伯洋深度大考驗</h1>
+    <p class="subtitle">別以為喊幾句口號就是資深洋流！從美國博士論文、補教化名到近年公共經歷，測看看你的真實含洋量。</p>
+    <div class="info-box">
+      ✦ <strong>考題規格：</strong>共 10 題硬核單選題（每題 10 分，滿分 100 分）<br>
+      ✦ <strong>閱卷方式：</strong>作答完畢交卷，系統自動對答案、算分並給稱號<br>
+      ✦ <strong>殘酷警告：</strong>低於 60 分會被系統無情嘲諷，請謹慎作答！
+    </div>
+    <label for="player-name">輸入你的大名 / 群組暱稱：</label>
+    <input type="text" id="player-name" placeholder="例如：深海大洋流" />
+    <button type="button" class="btn" id="btn-start">接受地獄級考驗 (10 題) →</button>
   </div>
 
-  <!-- 邏輯腳本 -->
-  <script>
-    // 10 題「地獄級」沈伯洋深度題庫（每題 10 分，滿分 100 分）
-    const quizData = [
-// ... existing code ... -->
-      {
-        id: 8,
-        category: "2026 台北市長選戰",
-        question: "在 2026 年 11 月的九合一選舉中，沈伯洋代表民進黨參選臺北市長，對決爭取連任的國民黨現任市長蔣萬安。他在晚間發表敗選感言時，如何勉勵支持者？",
-        options: [
-          "重申「最短的捷徑就是繞遠路」，呼籲大家繼續相信台灣的民主並持續對話",
-          "宣布即刻退出台灣政壇，並全面關閉所有社群帳號",
-          "宣布成立全新政黨，準備投入下一屆總統大選",
-          "拒絕承認開票結果並號召群眾包圍中央選舉委員會"
-        ],
-        correctIndex: 0,
-        explanation: "沈伯洋在 2026 年臺北市長選舉敗選感言中，感性向對手蔣萬安道賀，並以「最短的捷徑就是繞遠路」勉勵支持者繼續相信台灣民主、深入基層對話。"
-      },
-      {
-        id: 9,
-        category: "2026 年度代表字",
-        question: "在「台灣 2026 代表字大選」票選活動中，哪一個由沈伯洋推薦、同時呼應「洋流」與「海洋國家」意象的漢字最終奪下第一名？",
-        options: [
-          "洋",
-          "熊",
-          "韌",
-          "守"
-        ],
-        correctIndex: 0,
-        explanation: "「洋」字在 2026 台灣代表字票選中拔得頭籌，該字正是由沈伯洋所推薦，象徵台灣作為海洋國家的開放能量與「洋流」匯聚。"
-      },
-      {
-        id: 10,
-        category: "國際國會作證",
-// ... existing code ... -->
-    // 測驗狀態變數
-    let currentQuestionIndex = 0;
-    let userAnswers = new Array(quizData.length).fill(null);
-    let userNickname = "匿名洋流";
-    let latestScore = 0;
-    let latestTitle = "";
-    let latestComment = "";
+  <!-- 作答頁 -->
+  <div id="screen-quiz" class="hidden">
+    <div class="progress-bar">
+      <span id="display-name">考生：匿名洋流</span>
+      <span id="progress-text">第 1 / 10 題</span>
+    </div>
+    <div class="nav-dots" id="nav-dots"></div>
+    <div class="q-title" id="q-title">題目載入中...</div>
+    <div id="options-box"></div>
+    <div class="quiz-controls">
+      <button type="button" class="btn btn-secondary" id="btn-prev">← 上一題</button>
+      <button type="button" class="btn" id="btn-next">下一題 →</button>
+    </div>
+  </div>
 
-    // DOM 元素快取
-    const startScreen = document.getElementById("start-screen");
-    const quizScreen = document.getElementById("quiz-screen");
-    const resultScreen = document.getElementById("result-screen");
-    const nicknameInput = document.getElementById("nickname-input");
-    const unansweredAlert = document.getElementById("unanswered-alert");
+  <!-- 結果頁 -->
+  <div id="screen-result" class="hidden">
+    <div class="score-card">
+      <div style="font-size:14px;color:#94a3b8;margin-bottom:6px;" id="result-user">考生戰報</div>
+      <div class="score-num" id="result-score">0 分</div>
+      <div class="rank-title" id="result-rank">稱號計算中</div>
+    </div>
+    <button type="button" class="btn" id="btn-copy">📋 一鍵複製戰報丟回群組</button>
+    <button type="button" class="btn btn-secondary" id="btn-retry">🔄 不服氣，重新挑戰</button>
+    <h3 style="margin: 22px 0 12px; font-size: 16px; color: #cbd5e1;">逐題解答與解析：</h3>
+    <div id="review-list"></div>
+  </div>
+</div>
 
-    // 開始測驗
-    function startQuiz() {
-      const inputVal = nicknameInput.value.trim();
-      userNickname = inputVal ? inputVal : "匿名洋流";
+<script>
+  var questions = [
+    {
+      q: "1. 沈伯洋在進入台灣學術界之前，是於美國哪一所大學取得犯罪學與法律社會學博士學位？",
+      options: [
+        "加州大學爾灣分校（UC Irvine）",
+        "加州大學柏克萊分校（UC Berkeley）",
+        "紐約大學（NYU）",
+        "哥倫比亞大學（Columbia University）"
+      ],
+      ans: 0,
+      exp: "沈伯洋於美國加州大學爾灣分校（UC Irvine）取得犯罪學、法律與社會學博士（Ph.D.）。"
+    },
+    {
+      q: "2. 沈伯洋在成為大學教授與立委之前，曾在台灣法律補習班教授刑法與刑事訴訟法，當時他所使用的著名補教化名為？",
+      options: [
+        "撲馬（Puma）",
+        "黑熊（Black Bear）",
+        "洋流（Current）",
+        "豹紋（Leopard）"
+      ],
+      ans: 0,
+      exp: "他在補教界以「撲馬（Puma）」為名教授刑法，許多法律系學生與國考考生都上過他的課。"
+    },
+    {
+      q: "3. 沈伯洋曾共同創辦並擔任理事長，長期追蹤境外資訊操弄與民主防衛的研究組織名稱為？",
+      options: [
+        "台灣民主實驗室（Doublethink Lab）",
+        "台灣事實查核中心（TFC）",
+        "開放文化基金會（OCF）",
+        "台灣資訊環境研究中心（IORG）"
+      ],
+      ans: 0,
+      exp: "台灣民主實驗室（Doublethink Lab）由沈伯洋等人共同創立，專注於研究資訊操弄與威權影響力。"
+    },
+    {
+      q: "4. 在進入立法院之前，沈伯洋曾於行政院轄下哪一個獨立機關擔任兼任委員？",
+      options: [
+        "不當黨產處理委員會",
+        "國家通訊傳播委員會（NCC）",
+        "公平交易委員會",
+        "中央選舉委員會"
+      ],
+      ans: 0,
+      exp: "沈伯洋曾任行政院「不當黨產處理委員會」兼任委員。"
+    },
+    {
+      q: "5. 沈伯洋在 2024 年就任第 11 屆立法委員後，長期加入立法院哪一個常設委員會？",
+      options: [
+        "外交及國防委員會",
+        "司法及法制委員會",
+        "內政委員會",
+        "教育及文化委員會"
+      ],
+      ans: 0,
+      exp: "雖然具備法學背景，但沈伯洋選擇加入「外交及國防委員會」，聚焦國安與民防議題。"
+    },
+    {
+      q: "6. 2024 年 10 月，中國國台辦宣布將沈伯洋與曹興誠列入「台獨頑固分子」清單，同時對哪一個民間組織實施制裁？",
+      options: [
+        "黑熊學院",
+        "壯闊台灣聯盟",
+        "沃草",
+        "經濟民主連合"
+      ],
+      ans: 0,
+      exp: "國台辦當時點名沈伯洋、曹興誠以及兩人參與推動民防教育的「黑熊學院」。"
+    },
+    {
+      q: "7. 沈伯洋在學術研究中長期強調「認知作戰」的防禦核心，他認為台灣社會最需要建立的關鍵能力稱為什麼？",
+      options: [
+        "民主韌性（Democratic Resilience）",
+        "絕對資訊封鎖",
+        "單一媒體審核制",
+        "數位極權防禦"
+      ],
+      ans: 0,
+      exp: "他多次在演講與著作中強調透過媒體識讀、公民教育與制度透明來強化「民主韌性」。"
+    },
+    {
+      q: "8. 沈伯洋在回台灣任教前，曾在台灣哪一所國立大學的犯罪學研究所擔任專任助理教授與副教授？",
+      options: [
+        "國立臺北大學",
+        "國立政治大學",
+        "國立中正大學",
+        "國立臺灣大學"
+      ],
+      ans: 0,
+      exp: "沈伯洋返台後任教於國立臺北大學犯罪學研究所。"
+    },
+    {
+      q: "9. 沈伯洋在公開演講分析資訊戰時，常將不同管道的滲透與影響力模式拆解為不同層次，下列何者是其研究中常討論的關鍵概念？",
+      options: [
+        "在地協力者與資訊接收節點",
+        "海底電纜物理切斷術",
+        "外匯存底做空模型",
+        "氣象衛星干擾技術"
+      ],
+      ans: 0,
+      exp: "「在地協力者」與社群資訊傳播節點是沈伯洋在分析境外勢力影響力時最常提及的核心概念。"
+    },
+    {
+      q: "10. 下列關於沈伯洋學經歷與專業背景的敘述，何者完全正確？",
+      options: [
+        "臺大法律系畢業、美國留學取得博士，曾任補教名師與大學副教授",
+        "警大刑事系畢業、曾任檢察官與法務部政務次長",
+        "政大外交系畢業、曾任駐美代表處政治組組長",
+        "東吳政治系畢業、曾任電視台政論節目專職主持人"
+      ],
+      ans: 0,
+      exp: "沈伯洋畢業於國立臺灣大學法律學系，赴美取得 UC Irvine 博士，曾任補教名師及臺北大學副教授。"
+    }
+  ];
 
-      // 重置狀態
-// ... existing code ... -->
-    // 複製成績戰報至剪貼簿（相容 iFrame 與手機通訊軟體內建瀏覽器）
-    function copyResultToClipboard() {
-      const challengeNote = latestScore >= 70
-        ? "🔥 認證過關！群組裡還有誰敢來挑戰？"
-        : "💦 地獄題太狠了！快來幫我報仇！";
+  var currentIdx = 0;
+  var userAnswers = new Array(questions.length).fill(null);
+  var playerName = "匿名洋流";
 
-      const shareText = [
-        `🌊【真・洋流核心認證考（地獄級）】戰報`,
-        `👤 考生：${userNickname}`,
-        `💯 總分：${latestScore} 分（滿分 100 分）`,
-        `🏅 稱號：${latestTitle}`,
-        `💬 系統評語：${latestComment}`,
-        `${challengeNote}`
-      ].join("\n");
+  function showScreen(id) {
+    document.getElementById("screen-start").classList.add("hidden");
+    document.getElementById("screen-quiz").classList.add("hidden");
+    document.getElementById("screen-result").classList.add("hidden");
+    document.getElementById(id).classList.remove("hidden");
+  }
 
-      const tempTextArea = document.createElement("textarea");
-// ... existing code ... -->
+  function renderNavDots() {
+    var box = document.getElementById("nav-dots");
+    box.innerHTML = "";
+    for (var i = 0; i < questions.length; i++) {
+      var d = document.createElement("div");
+      d.className = "dot" + (i === currentIdx ? " active" : "") + (userAnswers[i] !== null ? " answered" : "");
+      d.textContent = i + 1;
+      (function(index) {
+        d.onclick = function() {
