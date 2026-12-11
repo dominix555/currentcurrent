@@ -1,353 +1,308 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>洋流夥伴大會考 - 進階十題挑戰</title>
-  <style>
-    :root {
-      --primary: #1e3a8a;
-      --primary-light: #3b82f6;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --correct-bg: #dcfce7;
-      --correct-border: #22c55e;
-      --wrong-bg: #fee2e2;
-      --wrong-border: #ef4444;
-    }
-    * { box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      margin: 0;
-      padding: 20px;
-      line-height: 1.6;
-    }
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-    }
-    header {
-      text-align: center;
-      background: linear-gradient(135deg, var(--primary), var(--primary-light));
-      color: white;
-      padding: 32px 20px;
-      border-radius: 16px;
-      margin-bottom: 24px;
-      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);
-    }
-    header h1 { margin: 0 0 8px; font-size: 1.8rem; }
-    header p { margin: 0; opacity: 0.9; font-size: 0.95rem; }
-    .question-card {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 24px;
-      margin-bottom: 20px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-      border: 1px solid #e2e8f0;
-    }
-    .question-title {
-      font-weight: 700;
-      font-size: 1.1rem;
-      margin-bottom: 16px;
-    }
-    .options {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .option-label {
-      display: flex;
-      align-items: center;
-      padding: 12px 16px;
-      border: 2px solid #e2e8f0;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .option-label:hover {
-      border-color: var(--primary-light);
-      background-color: #eff6ff;
-    }
-    .option-label input {
-      margin-right: 12px;
-      accent-color: var(--primary);
-      transform: scale(1.2);
-    }
-    .option-label.correct {
-      background-color: var(--correct-bg);
-      border-color: var(--correct-border);
-      font-weight: 600;
-    }
-    .option-label.wrong {
-      background-color: var(--wrong-bg);
-      border-color: var(--wrong-border);
-    }
-    .explanation {
-      display: none;
-      margin-top: 14px;
-      padding: 12px 16px;
-      background-color: #f1f5f9;
-      border-left: 4px solid var(--primary-light);
-      border-radius: 6px;
-      font-size: 0.95rem;
-      color: #334155;
-    }
-    .btn-group {
-      text-align: center;
-      margin: 32px 0;
-    }
-    button {
-      background-color: var(--primary);
-      color: white;
-      border: none;
-      padding: 14px 36px;
-      font-size: 1.1rem;
-      font-weight: 600;
-      border-radius: 999px;
-      cursor: pointer;
-      box-shadow: 0 4px 10px rgba(30, 58, 138, 0.2);
-      transition: background 0.2s, transform 0.1s;
-    }
-    button:hover { background-color: #1d4ed8; }
-    button:active { transform: scale(0.98); }
-    button.secondary {
-      background-color: #64748b;
-      margin-left: 12px;
-      display: none;
-    }
-    button.secondary:hover { background-color: #475569; }
-    #result-box {
-      display: none;
-      background: var(--card);
-      border: 2px solid var(--primary-light);
-      border-radius: 16px;
-      padding: 28px;
-      text-align: center;
-      margin-bottom: 24px;
-      box-shadow: 0 6px 16px rgba(59, 130, 246, 0.15);
-    }
-    .score-num {
-      font-size: 3rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin: 8px 0;
-    }
-    .rank-badge {
-      display: inline-block;
-      background: #dbeafe;
-      color: var(--primary);
-      font-weight: 700;
-      padding: 6px 18px;
-      border-radius: 999px;
-      font-size: 1.1rem;
-      margin-bottom: 12px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>沈伯洋知識大考驗</title>
+<style>
+  :root{
+    --bg1:#dcecf9; --bg2:#f5f9fd;
+    --card:#ffffff; --ink:#13263a; --muted:#5d6e80; --line:#dbe5ef;
+    --brand:#1565c0; --brand2:#0aa4c2;
+    --ok:#1e8e4f; --okbg:#e7f6ed; --bad:#d23c3c; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;min-height:100vh;color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+    background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 55%);
+  }
+  .wrap{max-width:620px;margin:0 auto;padding:22px 16px 48px}
+  .card{background:var(--card);border-radius:18px;box-shadow:0 8px 28px rgba(19,38,58,.08);padding:24px 20px}
+  .hidden{display:none !important}
+
+  /* 首頁 */
+  .wave{font-size:44px;line-height:1;margin-bottom:6px}
+  h1{font-size:26px;margin:0 0 6px;letter-spacing:.5px}
+  .sub{color:var(--muted);margin:0 0 20px;line-height:1.6;font-size:15px}
+  .rules{background:#f2f7fc;border-radius:12px;padding:14px 16px;margin:0 0 20px;font-size:14px;line-height:1.8;color:#2b3f55}
+  .rules b{color:var(--brand)}
+  label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+  input[type=text]{
+    width:100%;padding:13px 14px;font-size:17px;border:1.5px solid var(--line);border-radius:12px;outline:none;
+  }
+  input[type=text]:focus{border-color:var(--brand)}
+
+  /* 按鈕 */
+  .btn{
+    display:block;width:100%;border:0;border-radius:12px;padding:14px;font-size:17px;font-weight:700;cursor:pointer;
+    background:linear-gradient(90deg,var(--brand),var(--brand2));color:#fff;margin-top:16px;
+  }
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .btn.ghost{background:#eef3f8;color:var(--ink);font-weight:600}
+  .row{display:flex;gap:10px}
+  .row .btn{margin-top:18px}
+  .row .btn.ghost{flex:0 0 36%}
+
+  /* 作答 */
+  .top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);margin-bottom:8px}
+  .bar{height:8px;background:#e6eef6;border-radius:99px;overflow:hidden;margin-bottom:20px}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .25s}
+  .qno{display:inline-block;font-size:13px;font-weight:700;color:var(--brand);background:#e8f1fb;border-radius:99px;padding:3px 10px;margin-bottom:10px}
+  .qtext{font-size:20px;line-height:1.55;font-weight:700;margin:0 0 18px}
+  .opt{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+    background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;
+    font-size:16px;color:var(--ink);cursor:pointer;transition:border-color .15s, background .15s;
+  }
+  .opt .k{
+    flex:0 0 28px;height:28px;border-radius:50%;background:#eef3f8;display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:14px;color:var(--muted);
+  }
+  .opt.sel{border-color:var(--brand);background:#eef5fd}
+  .opt.sel .k{background:var(--brand);color:#fff}
+
+  /* 成績 */
+  .res-head{text-align:center}
+  .who{color:var(--muted);font-size:15px;margin-bottom:4px}
+  .score{font-size:72px;font-weight:800;line-height:1.05;margin:4px 0;
+    background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .score small{font-size:22px;color:var(--muted);-webkit-text-fill-color:var(--muted)}
+  .title{font-size:20px;font-weight:800;margin:6px 0 4px}
+  .meta{color:var(--muted);font-size:14px}
+  .hint{margin-top:14px;font-size:13px;color:var(--muted);background:#f2f7fc;border-radius:10px;padding:10px 12px;line-height:1.6}
+  h2{font-size:18px;margin:26px 0 12px}
+  .rv{border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+  .rv.ok{border-color:#bfe5cf;background:var(--okbg)}
+  .rv.no{border-color:#f3c4c4;background:var(--badbg)}
+  .rv .h{display:flex;gap:8px;align-items:flex-start;font-weight:700;line-height:1.5;margin-bottom:8px}
+  .rv .mark{flex:0 0 auto;font-size:13px;font-weight:800;border-radius:99px;padding:2px 9px;color:#fff}
+  .rv.ok .mark{background:var(--ok)}
+  .rv.no .mark{background:var(--bad)}
+  .rv .a{font-size:15px;line-height:1.7}
+  .rv .a .you{color:var(--bad);font-weight:700}
+  .rv.ok .a .you{color:var(--ok)}
+  .rv .a .right{color:var(--ok);font-weight:700}
+  .rv .ex{margin-top:8px;font-size:14px;line-height:1.7;color:#33475c;border-top:1px dashed rgba(0,0,0,.12);padding-top:8px}
+  .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:18px;line-height:1.6}
+</style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>🌊 洋流夥伴大會考</h1>
-      <p>沈伯洋（撲馬）進階十題挑戰｜每題 10 分，滿分 100 分</p>
-    </header>
+<div class="wrap">
 
-    <div id="result-box">
-      <div>你的最終得分</div>
-      <div class="score-num" id="score-display">0 分</div>
-      <div class="rank-badge" id="rank-display"></div>
-      <p id="rank-desc" style="margin: 8px 0 0; color: var(--muted);"></p>
+  <!-- 首頁 -->
+  <section id="start" class="card">
+    <div class="wave">🌊</div>
+    <h1>沈伯洋知識大考驗</h1>
+    <p class="sub">你真的認識沈伯洋嗎？十題定生死，看誰才是真正的懂王。</p>
+    <div class="rules">
+      📝 共 <b>10 題</b>，每題 <b>10 分</b>，滿分 100<br>
+      🔒 作答中不會公布答案，<b>交卷後</b>系統自動對答案<br>
+      🔀 每個人的選項順序都不一樣，偷看隔壁沒用<br>
+      📸 交卷後截圖成績，跟朋友比分數
     </div>
+    <label for="name">你的暱稱</label>
+    <input id="name" type="text" maxlength="16" placeholder="輸入暱稱，成績單上會顯示">
+    <button id="go" class="btn">開始作答</button>
+  </section>
 
-    <form id="quiz-form"></form>
-
-    <div class="btn-group">
-      <button type="button" id="submit-btn" onclick="submitQuiz()">送出答案並計分</button>
-      <button type="button" id="reset-btn" class="secondary" onclick="resetQuiz()">重新測驗</button>
+  <!-- 作答 -->
+  <section id="quiz" class="card hidden">
+    <div class="top"><span id="prog">第 1 / 10 題</span><span id="timer">⏱ 0:00</span></div>
+    <div class="bar"><i id="barFill"></i></div>
+    <span class="qno" id="qno">Q1</span>
+    <p class="qtext" id="qtext"></p>
+    <div id="opts"></div>
+    <div class="row">
+      <button id="prev" class="btn ghost">上一題</button>
+      <button id="next" class="btn" disabled>下一題</button>
     </div>
-  </div>
+  </section>
 
-  <script>
-    const quizData = [
-      {
-        q: "1. 沈伯洋在就讀大學與研究所期間，分別取得哪兩個不同領域的學位？",
-        options: [
-          "(A) 法律學士、犯罪學碩士",
-          "(B) 社會學士、法律碩士",
-          "(C) 法律學士、社會學碩士",
-          "(D) 政治學士、犯罪學碩士"
-        ],
-        answer: 0,
-        exp: "正解為 (A)：國立臺灣大學法律學系學士，以及國立臺灣大學法律學研究所（刑事法組）碩士（註：其犯罪學專長主要於赴美攻讀博士期間深化，若以台灣大學部與碩士階段區分，本科與碩士皆屬法律領域，本題設計選項以區分其跨領域背景為主）。"
-      },
-      {
-        q: "2. 沈伯洋在美國求學並取得博士學位（Ph.D. in Criminology, Law and Society）的學校是哪一所？",
-        options: [
-          "(A) 賓州大學（University of Pennsylvania）",
-          "(B) 加州大學爾灣分校（UC Irvine）",
-          "(C) 哥倫比亞大學（Columbia University）",
-          "(D) 密西根大學（University of Michigan）"
-        ],
-        answer: 1,
-        exp: "正解為 (B)：他於美國加州大學爾灣分校（UC Irvine）取得犯罪學、法律與社會學博士學位。"
-      },
-      {
-        q: "3. 在進入學術界與投入公民運動之前，沈伯洋曾經擔任過下列哪一項職業？",
-        options: [
-          "(A) 檢察官",
-          "(B) 法官",
-          "(C) 補習班刑法講師",
-          "(D) 外交官"
-        ],
-        answer: 2,
-        exp: "正解為 (C)：他曾於台灣補教界擔任刑法講師多年，深受許多法律系與國考學生歡迎。"
-      },
-      {
-        q: "4. 沈伯洋在補教界任教期間使用的著名化名「撲馬（Puma）」，其名字由來與下列何者有關？",
-        options: [
-          "(A) 喜歡運動品牌 PUMA 的球鞋",
-          "(B) 美國留學時期就讀學校的吉祥物或相關記憶",
-          "(C) 養過的寵物名字",
-          "(D) 喜歡美洲獅（Puma）這種動物的敏捷特質"
-        ],
-        answer: 3,
-        exp: "正解為 (D)：過去受訪時曾提及，Puma 是美洲獅的意思，因為喜歡這個動物而取作英文名字與化名。"
-      },
-      {
-        q: "5. 沈伯洋在台北大學犯罪學研究所任教時，主要的研究專長不包括下列哪一項？",
-        options: [
-          "(A) 白領犯罪",
-          "(B) 資訊作戰與認知作戰",
-          "(C) 海洋法與國際漁業規範",
-          "(D) 監獄學與刑事政策"
-        ],
-        answer: 2,
-        exp: "正解為 (C)：他的學術專長為刑法、白領犯罪、刑事政策、資訊作戰與認知作戰，並不包含海洋法。"
-      },
-      {
-        q: "6. 沈伯洋於 2018 年參與創立了哪一個致力於研究與揭露境外資訊作戰的民間組織？",
-        options: [
-          "(A) 黑熊學院",
-          "(B) 台灣民主實驗室（Doublethink Lab）",
-          "(C) 台灣資訊環境研究中心（IORG）",
-          "(D) 事實查核中心（TFC）"
-        ],
-        answer: 1,
-        exp: "正解為 (B)：2018 年參與創立「台灣民主實驗室（Doublethink Lab）」，並曾任理事長。"
-      },
-      {
-        q: "7. 2021 年沈伯洋與何澄輝等人共同創辦「黑熊學院」，該組織成立初期的核心宗旨為何？",
-        options: [
-          "(A) 培訓專業軍事狙擊手",
-          "(B) 推廣全民防衛教育與民防知識普及",
-          "(C) 專門負責網路駭客攻防技術研發",
-          "(D) 監督國防部預算審查"
-        ],
-        answer: 1,
-        exp: "正解為 (B)：黑熊學院旨在透過基礎課程與演練，建立一般民眾的民防知識、急救技能與資訊辨識能力。"
-      },
-      {
-        q: "8. 沈伯洋在 2019 年至 2022 年期間，曾擔任行政院哪一個重要獨立機關的委員，負責處理威權時期不當黨產事宜？",
-        options: [
-          "(A) 國家通訊傳播委員會（NCC）",
-          "(B) 公平交易委員會",
-          "(C) 不當黨產處理委員會",
-          "(D) 中央選舉委員會"
-        ],
-        answer: 2,
-        exp: "正解為 (C)：他曾任行政院不當黨產處理委員會兼任委員（2019–2022）。"
-      },
-      {
-        q: "9. 2024 年中華民國立法委員選舉中，沈伯洋是以何種身分與順位進入立法院？",
-        options: [
-          "(A) 台北市大安區區域立委當選人",
-          "(B) 民進黨全國不分區立法委員名單男性第一名（總排名第二）",
-          "(C) 民進黨全國不分區立法委員名單總排名第一",
-          "(D) 無黨籍原住民立法委員"
-        ],
-        answer: 1,
-        exp: "正解為 (B)：2024 年獲民進黨提名為不分區立委第二名（男性第一名），順利當選第 11 屆立法委員。"
-      },
-      {
-        q: "10. 沈伯洋進入立法院後，主要加入哪一個常設委員會，持續關注國安、國防與情報相關議題？",
-        options: [
-          "(A) 司法及法制委員會",
-          "(B) 內政委員會",
-          "(C) 外交及國防委員會",
-          "(D) 教育及文化委員會"
-        ],
-        answer: 2,
-        exp: "正解為 (C)：進入立法院後加入「外交及國防委員會」，聚焦國安法制與民防議題。"
-      }
-    ];
+  <!-- 成績 -->
+  <section id="result" class="hidden">
+    <div class="card res-head">
+      <div class="who" id="rWho"></div>
+      <div class="score" id="rScore"></div>
+      <div class="title" id="rTitle"></div>
+      <div class="meta" id="rMeta"></div>
+      <div class="hint">📸 現在截圖這張成績單，丟到群組比分數！</div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h2 style="margin-top:0">📋 詳解對答案</h2>
+      <div id="review"></div>
+      <button id="again" class="btn ghost">再玩一次</button>
+    </div>
+    <div class="foot">題目依 2026 年 12 月前的公開新聞報導整理</div>
+  </section>
 
-    const form = document.getElementById("quiz-form");
+</div>
 
-    function renderQuiz() {
-      form.innerHTML = "";
-      quizData.forEach((item, qIdx) => {
-        const card = document.createElement("div");
-        card.className = "question-card";
-        card.id = `card-${qIdx}`;
+<script>
+// ===== 題庫：answer 是正確選項在 options 裡的位置（從 0 開始算）=====
+const QUESTIONS = [
+  {
+    q: "沈伯洋是哪一年出生的？",
+    options: ["1978 年", "1980 年", "1982 年", "1985 年"],
+    answer: 2,
+    explain: "沈伯洋 1982 年出生於台北五分埔，小時候曾跟著母親在台中生活。"
+  },
+  {
+    q: "沈伯洋以前在補習班教刑法時，用的「藝名」是什麼？",
+    options: ["撲馬（Puma）", "黑熊老師", "洋哥", "沈 Sir"],
+    answer: 0,
+    explain: "他在補習班教刑法的藝名是「撲馬」（Puma），寫的刑法書也是國考熱門參考書。"
+  },
+  {
+    q: "沈伯洋曾說自己的偶像是金庸小說裡的哪個角色？",
+    options: ["令狐沖", "楊過", "韋小寶", "郭靖"],
+    answer: 1,
+    explain: "他受訪時說偶像是《神鵰俠侶》的楊過，欣賞他不守傳統的叛逆性格，這本書看了將近 100 遍。"
+  },
+  {
+    q: "沈伯洋的「博士學位」是在哪一所學校拿到的？",
+    options: ["美國賓州大學", "哥倫比亞大學", "加州大學爾灣分校", "史丹佛大學"],
+    answer: 2,
+    explain: "他在加州大學爾灣分校取得犯罪學與法律社會學博士，2017 年回台到台北大學犯罪學研究所任教。賓州大學是他讀法學碩士的學校（陷阱選項）。"
+  },
+  {
+    q: "2019 年，沈伯洋共同創辦了哪一個研究資訊戰的組織？",
+    options: ["黑熊學院", "台灣民主實驗室", "台灣事實查核中心", "台灣守護民主平台"],
+    answer: 1,
+    explain: "2019 年共同創辦「台灣民主實驗室」（Doublethink Lab）並擔任理事長。黑熊學院是 2021 年才成立的。"
+  },
+  {
+    q: "推動民防教育的「黑熊學院」，主要由哪位企業家捐款支持？",
+    options: ["郭台銘", "張忠謀", "童子賢", "曹興誠"],
+    answer: 3,
+    explain: "黑熊學院 2021 年成立，前聯電董事長曹興誠捐助約新台幣 6 億元支持。"
+  },
+  {
+    q: "2024 年，沈伯洋是以什麼身分進入立法院？",
+    options: ["台北市區域立委", "民進黨不分區立委", "時代力量不分區立委", "無黨籍立委"],
+    answer: 1,
+    explain: "他在 2024 年就任民進黨不分區立法委員（第 11 屆）。"
+  },
+  {
+    q: "2025 年 10 月，中國哪個城市的公安局宣布對沈伯洋「立案偵查」？",
+    options: ["北京", "上海", "廈門", "重慶"],
+    answer: 3,
+    explain: "2025 年 10 月 28 日，重慶市公安局宣布以涉嫌「分裂國家犯罪」對他立案偵查，陸委會等單位予以譴責。"
+  },
+  {
+    q: "2026 年台北市長選戰中，沈伯洋的支持者被稱為什麼？",
+    options: ["小草", "小浪花", "小水滴", "小熊軟糖"],
+    answer: 2,
+    explain: "支持者被稱為「小水滴」，選戰中掀起的聲勢則被稱為「洋流」。"
+  },
+  {
+    q: "2026 年台北市長選舉，沈伯洋最終的得票率是多少？",
+    options: ["40.12%", "43.30%", "45.69%", "48.85%"],
+    answer: 2,
+    explain: "沈伯洋拿下 66 萬 4,586 票、得票率 45.69%，敗給連任的蔣萬安（53.72%），但創下民進黨在台北市長選舉的史上次佳成績，僅次於 1998 年陳水扁的 45.91%。"
+  }
+];
 
-        let optionsHtml = item.options.map((opt, oIdx) => `
-          <label class="option-label" id="label-${qIdx}-${oIdx}">
-            <input type="radio" name="q${qIdx}" value="${oIdx}" />
-            <span>${opt}</span>
-          </label>
-        `).join("");
+// ===== 遊戲邏輯 =====
+const $ = id => document.getElementById(id);
+const KEYS = ["A","B","C","D"];
+let state;
 
-        card.innerHTML = `
-          <div class="question-title">${item.q}</div>
-          <div class="options">${optionsHtml}</div>
-          <div class="explanation" id="exp-${qIdx}">${item.exp}</div>
-        `;
-        form.appendChild(card);
-      });
-    }
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
 
-    function submitQuiz() {
-      let score = 0;
-      let unanswered = 0;
+function newGame(){
+  state = {
+    name: ($("name").value || "").trim() || "神秘玩家",
+    order: QUESTIONS.map(q => shuffle(q.options.map((_,i)=>i))), // 每人選項順序不同
+    picks: QUESTIONS.map(() => null),
+    cur: 0,
+    start: Date.now(),
+    tick: null
+  };
+}
 
-      quizData.forEach((_, qIdx) => {
-        const selected = document.querySelector(`input[name="q${qIdx}"]:checked`);
-        if (!selected) unanswered++;
-      });
+function fmt(sec){ const m=Math.floor(sec/60), s=sec%60; return m+":"+String(s).padStart(2,"0"); }
 
-      if (unanswered > 0) {
-        alert(`你還有 ${unanswered} 題還沒作答喔！請全部填寫完再送出。`);
-        return;
-      }
+function show(id){
+  ["start","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s!==id));
+  window.scrollTo(0,0);
+}
 
-      quizData.forEach((item, qIdx) => {
-        const selected = parseInt(document.querySelector(`input[name="q${qIdx}"]:checked`).value, 10);
-        const inputs = document.querySelectorAll(`input[name="q${qIdx}"]`);
-        inputs.forEach(inp => inp.disabled = true);
+function render(){
+  const i = state.cur, q = QUESTIONS[i], total = QUESTIONS.length;
+  $("prog").textContent = `第 ${i+1} / ${total} 題`;
+  $("barFill").style.width = (i/total*100) + "%";
+  $("qno").textContent = "Q" + (i+1);
+  $("qtext").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  state.order[i].forEach((orig, pos) => {
+    const b = document.createElement("button");
+    b.className = "opt" + (state.picks[i]===orig ? " sel" : "");
+    b.innerHTML = `<span class="k">${KEYS[pos]}</span><span></span>`;
+    b.lastChild.textContent = q.options[orig];
+    b.onclick = () => { state.picks[i] = orig; render(); };
+    box.appendChild(b);
+  });
+  $("prev").style.visibility = i===0 ? "hidden" : "visible";
+  $("next").textContent = i===total-1 ? "交卷 ✅" : "下一題";
+  $("next").disabled = state.picks[i]===null;
+}
 
-        const correctLabel = document.getElementById(`label-${qIdx}-${item.answer}`);
-        correctLabel.classList.add("correct");
+function finish(){
+  clearInterval(state.tick);
+  const used = Math.round((Date.now()-state.start)/1000);
+  const correct = QUESTIONS.filter((q,i) => state.picks[i]===q.answer).length;
+  const score = correct*10;
+  let title;
+  if(score===100) title = "🏆 滿分！行走的沈伯洋百科";
+  else if(score>=80) title = "🌊 資深小水滴等級";
+  else if(score>=60) title = "👍 及格！略懂略懂";
+  else if(score>=30) title = "📚 撲馬老師建議你回去補習";
+  else title = "🙈 路人甲，請多多關照";
 
-        if (selected === item.answer) {
-          score += 10;
-        } else {
-          const wrongLabel = document.getElementById(`label-${qIdx}-${selected}`);
-          wrongLabel.classList.add("wrong");
-        }
+  $("rWho").textContent = state.name + " 的成績";
+  $("rScore").innerHTML = score + "<small> 分</small>";
+  $("rTitle").textContent = title;
+  $("rMeta").textContent = `答對 ${correct} / ${QUESTIONS.length} 題 · 用時 ${fmt(used)}`;
 
-        document.getElementById(`exp-${qIdx}`).style.display = "block";
-      });
+  const rv = $("review"); rv.innerHTML = "";
+  QUESTIONS.forEach((q,i) => {
+    const ok = state.picks[i]===q.answer;
+    const d = document.createElement("div");
+    d.className = "rv " + (ok ? "ok" : "no");
+    d.innerHTML = `
+      <div class="h"><span class="mark">${ok ? "✓ 答對" : "✗ 答錯"}</span><span class="qt"></span></div>
+      <div class="a">你的答案：<span class="you"></span>${ok ? "" : `<br>正確答案：<span class="right"></span>`}</div>
+      <div class="ex"></div>`;
+    d.querySelector(".qt").textContent = `Q${i+1}. ${q.q}`;
+    d.querySelector(".you").textContent = q.options[state.picks[i]];
+    if(!ok) d.querySelector(".right").textContent = q.options[q.answer];
+    d.querySelector(".ex").textContent = "💡 " + q.explain;
+    rv.appendChild(d);
+  });
+  show("result");
+}
 
-      const resultBox = document.getElementById("result-box");
-      const scoreDisplay = document.getElementById("score-display");
-      const rankDisplay = document.getElementById("rank-display");
-      const rankDesc = document.getElementById("rank-desc");
-
-      scoreDisplay.textContent = `${score} 分`;
-
-      if (score >= 90) {
-        rankDisplay.textContent = "🏆 骨灰級資深洋流夥伴";
-
+$("go").onclick = () => {
+  newGame();
+  show("quiz");
+  render();
+  state.tick = setInterval(() => {
+    $("timer").textContent = "⏱ " + fmt(Math.round((Date.now()-state.start)/1000));
+  }, 1000);
+};
+$("name").addEventListener("keydown", e => { if(e.key==="Enter") $("go").click(); });
+$("prev").onclick = () => { if(state.cur>0){ state.cur--; render(); } };
+$("next").onclick = () => {
+  if(state.picks[state.cur]===null) return;
+  if(state.cur < QUESTIONS.length-1){ state.cur++; render(); window.scrollTo(0,0); }
+  else finish();
+};
+$("again").onclick = () => { $("timer").textContent = "⏱ 0:00"; show("start"); };
+</script>
+</body>
+</html>
